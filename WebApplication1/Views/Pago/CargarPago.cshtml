@@ -1,0 +1,87 @@
+@using Dominio;
+
+<h1>Cargar nuevo pago</h1>
+<hr />
+
+<form method="post">
+    <div>
+        <label>Tipo de pago:</label><br />
+        <input type="radio" name="tipoPago" value="Unico" checked onchange="mostrarCampos()" /> Único<br />
+        <input type="radio" name="tipoPago" value="Recurrente" onchange="mostrarCampos()" /> Recurrente<br />
+    </div>
+    <br />
+    <div>
+        <label>Tipo de gasto:</label><br />
+        <select name="tipoGastoId">
+            @foreach (TipoGasto tipoGasto in ViewBag.TiposGasto)
+            {
+                <option value="@ViewBag.TiposGasto.IndexOf(tipoGasto)">@tipoGasto.Nombre</option>
+            }
+        </select>
+    </div>
+    <br />
+    <div>
+        <label>Método de pago:</label><br />
+        <select name="metodoPago">
+            <option value="CREDITO">CREDITO</option>
+            <option value="DEBITO">DEBITO</option>
+            <option value="EFECTIVO">EFECTIVO</option>
+        </select>
+    </div>
+    <br />
+    <div>
+        <label>Descripción:</label><br />
+        <input type="text" name="descripcion" />
+    </div>
+    <br />
+    <div>
+        <label>Monto inicial:</label><br />
+        <input type="number" name="montoInicial" />
+    </div>
+    <br />
+    
+    <div id="camposUnico">
+        <div>
+            <label>Fecha de compra:</label><br />
+            <input type="date" name="fechaCompra" />
+        </div>
+        <br />
+        <div>
+            <label>Número de recibo:</label><br />
+            <input type="number" name="nroRecibo" />
+        </div>
+        <br />
+    </div>
+    
+    <div id="camposRecurrente" style="display:none;">
+        <div>
+            <label>Fecha desde:</label><br />
+            <input type="date" name="fechaDesde" />
+        </div>
+        <br />
+        <div>
+            <label>Fecha hasta (opcional):</label><br />
+            <input type="date" name="fechaHasta" />
+        </div>
+        <br />
+    </div>
+    
+    <input type="submit" value="Guardar" />
+</form>
+
+<script>
+    function mostrarCampos() {
+        var tipoPago = document.querySelector('input[name="tipoPago"]:checked').value;
+        var camposUnico = document.getElementById('camposUnico');
+        var camposRecurrente = document.getElementById('camposRecurrente');
+        
+        if (tipoPago === 'Unico') {
+            camposUnico.style.display = 'block';
+            camposRecurrente.style.display = 'none';
+        } else {
+            camposUnico.style.display = 'none';
+            camposRecurrente.style.display = 'block';
+        }
+    }
+</script>
+

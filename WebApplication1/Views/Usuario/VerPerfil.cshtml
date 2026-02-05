@@ -1,0 +1,63 @@
+@using Dominio;
+
+<h1>Mi Perfil</h1>
+<hr />
+
+<table class="table table-striped table-bordered">
+    <tbody>
+        <tr>
+            <th>Rol</th>
+            <td>@ViewBag.Usuario.Rol</td>
+        </tr>
+        <tr>
+            <th>Nombre</th>
+            <td>@ViewBag.Usuario.NombreUsuario</td>
+        </tr>
+        <tr>
+            <th>Apellido</th>
+            <td>@ViewBag.Usuario.ApellidoUsuario</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>@ViewBag.Usuario.Email</td>
+        </tr>
+        <tr>
+            <th>Fecha de incorporación</th>
+            <td>@ViewBag.Usuario.FechaIngreso.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <th>Equipo</th>
+            <td>@ViewBag.Usuario.Equipo.NombreEquipo</td>
+        </tr>
+        <tr>
+            <th>Total gastado este mes</th>
+            <td>@ViewBag.TotalGastado</td>
+        </tr>
+    </tbody>
+</table>
+
+@if(ViewBag.Usuario.Rol == Rol.GERENTE && ViewBag.MiembrosEquipo != null)
+{
+    <hr />
+    <h2>Miembros del equipo</h2>
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Usuario miembro in ViewBag.MiembrosEquipo)
+            {
+                <tr>
+                    <td>@miembro.NombreUsuario</td>
+                    <td>@miembro.ApellidoUsuario</td>
+                    <td>@miembro.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

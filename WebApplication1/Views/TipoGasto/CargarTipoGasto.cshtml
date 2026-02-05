@@ -1,0 +1,29 @@
+@using Dominio;
+
+@if(TempData["Info"] != null)
+{
+    <h4>@TempData["Info"]</h4>   
+}
+
+@if(ViewBag.Error != null)
+{
+    <div class="alert-danger">@ViewBag.Error</div>
+}
+
+<h1>Cargar nuevo tipo de gasto</h1>
+<hr />
+
+<form method="post">
+    <div>
+        <label>Nombre:</label><br />
+        <input type="text" name="nombre" />
+    </div>
+    <br />
+    <div>
+        <label>Descripción:</label><br />
+        <input type="text" name="descripcion" />
+    </div>
+    <br />
+    <input type="submit" value="Guardar" />
+</form>
+

@@ -1,0 +1,80 @@
+@using Dominio;
+
+<h1>Listado de pagos del equipo</h1>
+<hr />
+
+<form method="post">
+    <div>
+        <label>Mes:</label><br />
+        <select name="mes">
+            @for(int i = 1; i <= 12; i++)
+            {
+                if(ViewBag.Mes == i)
+                {
+                    <option value="@i" selected>@i</option>
+                }
+                else
+                {
+                    <option value="@i">@i</option>
+                }
+            }
+        </select>
+    </div>
+    <br />
+    <div>
+        <label>Año:</label><br />
+        <input type="number" name="anio" value="@ViewBag.Anio" min="2000" max="2100" />
+    </div>
+    <br />
+    <input type="submit" value="Buscar" />
+</form>
+
+@if(ViewBag.Pagos != null)
+{
+    <hr />
+    <h2>Pagos del mes @ViewBag.Mes/@ViewBag.Anio</h2>
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Descripción</th>
+                <th>Tipo de pago</th>
+                <th>Monto inicial</th>
+                <th>Monto total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Pago unPago in ViewBag.Pagos)
+            {
+                <tr>
+                    <td>
+                        @if(unPago is Unico pagoUnico)
+                        {
+                            @pagoUnico.FechaCompra.ToString("dd/MM/yyyy")
+                        }
+                        else if (unPago is Recurrente pagoRecurrente)
+                        {
+                            @pagoRecurrente.FechaDesde.ToString("dd/MM/yyyy")
+                        }
+                    </td>
+                    <td>@unPago.Usuario.NombreUsuario @unPago.Usuario.ApellidoUsuario</td>
+                    <td>@unPago.Descripcion</td>
+                    <td>
+                        @if(unPago is Unico)
+                        {
+                            <text>Único</text>
+                        }
+                        else if (unPago is Recurrente)
+                        {
+                            <text>Recurrente</text>
+                        }
+                    </td>
+                    <td>@unPago.MontoInicial</td>
+                    <td>@unPago.MontoTotal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

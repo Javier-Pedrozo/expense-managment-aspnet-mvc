@@ -1,0 +1,36 @@
+﻿@using Dominio;
+
+<h1>Pagos del mes</h1>
+<hr />
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Descripcion</th>
+            <th>Monto</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Pago unPago in ViewBag.VerPagos)
+        {
+            <tr>
+                <td>
+                    @if(unPago is Unico pagoUnico)
+                    {
+                        @pagoUnico.FechaCompra
+                    }
+                    else if (unPago is Recurrente pagoRecurrente)
+                    {
+                        @pagoRecurrente.FechaDesde
+                    }
+
+                </td>
+                <td>@unPago.Descripcion</td>
+                <td>@unPago.MontoTotal</td>
+            </tr>
+
+        }
+    </tbody>
+
+</table>

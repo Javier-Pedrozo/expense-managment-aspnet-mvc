@@ -1,0 +1,40 @@
+@using Dominio;
+
+@if(TempData["Info"] != null)
+{
+    <h4>@TempData["Info"]</h4>   
+}
+
+@if(ViewBag.Error != null)
+{
+    <div class="alert-danger">@ViewBag.Error</div>
+}
+
+<h1>Tipo de gastos</h1>
+<hr />
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (TipoGasto tipoGasto in ViewBag.TiposGasto)
+        {
+            <tr>
+                <td>@tipoGasto.Nombre</td>
+                <td>@tipoGasto.Descripcion</td>
+                <td>
+                    <form method="post" style="display:inline;">
+                        <input type="hidden" name="indice" value="@ViewBag.TiposGasto.IndexOf(tipoGasto)" />
+                        <input type="submit" value="Eliminar" />
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

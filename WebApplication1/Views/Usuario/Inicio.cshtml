@@ -1,0 +1,14 @@
+﻿@if(TempData["Info"] != null)
+{
+    <h4>@TempData["Info"]</h4>   
+}
+
+@if(Context.Session.GetString("usuario") == null)
+{
+    <h1>Bienvenido, presione login para iniciar sesion</h1>
+}
+else
+{
+    <h1>Bienvenido</h1>
+}
+

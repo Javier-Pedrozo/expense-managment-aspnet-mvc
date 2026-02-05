@@ -1,0 +1,16 @@
+﻿@using Dominio
+
+@if(ViewBag.Error != null)
+{
+    <div class="alert-danger">@ViewBag.Error</div>
+}
+
+
+<form method="post">
+    <label> Correo <input type="text" name="Correo" /> </label>
+    <br />
+    <label>Contraseña <input type="password" name="password" /> </label>
+    <br />
+    <input type="submit" value="Ingresar" />
+
+</form>
